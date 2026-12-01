@@ -1,0 +1,8 @@
+{
+  "scopeName": "ectoplasm.sql-punctuation.injection",
+  "injectionSelector": "L:source.sql - string - comment",
+  "patterns": [
+    { "match": ",", "name": "punctuation.separator.comma.sql" },
+    { "match": ";", "name": "punctuation.terminator.statement.sql" }
+  ]
+}

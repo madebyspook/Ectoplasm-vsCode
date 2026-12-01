@@ -2,7 +2,7 @@
   "name": "ectoplasm",
   "displayName": "Ectoplasm",
   "description": "A dark color theme foundation for the Ectoplasm visual identity.",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "type": "module",
   "publisher": "madebyspook",
   "private": true,
@@ -24,6 +24,13 @@
     "commands": [
       { "command": "ectoplasm.enableGlow", "title": "Ectoplasm: Enable Glow" },
       { "command": "ectoplasm.disableGlow", "title": "Ectoplasm: Disable Glow" }
+    ],
+    "grammars": [
+      {
+        "scopeName": "ectoplasm.sql-punctuation.injection",
+        "path": "./syntaxes/sql-punctuation.tmLanguage.json",
+        "injectTo": ["source.sql"]
+      }
     ],
     "themes": [
       {
