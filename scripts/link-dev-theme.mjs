@@ -31,15 +31,19 @@ await writeFile(path.join(extension, 'package.json'), `${JSON.stringify({
   version: manifest.version,
   engines: { vscode: manifest.engines.vscode },
   categories: ['Themes'],
-  contributes: { themes: [{
-    label: 'Ectoplasm Dev',
-    uiTheme: 'vs-dark',
-    path: './themes/Ectoplasm-color-theme.json',
-    // VS Code internal opt-in: intentionally confined to this local preview.
-    _watch: true,
-  }] },
+  contributes: {
+    grammars: manifest.contributes.grammars,
+    themes: [{
+      label: 'Ectoplasm Dev',
+      uiTheme: 'vs-dark',
+      path: './themes/Ectoplasm-color-theme.json',
+      // VS Code internal opt-in: intentionally confined to this local preview.
+      _watch: true,
+    }],
+  },
 }, null, 2)}\n`);
 await ensureLink(path.join(root, 'themes'), path.join(extension, 'themes'));
+await ensureLink(path.join(root, 'syntaxes'), path.join(extension, 'syntaxes'));
 await mkdir(extensionsDir, { recursive: true });
 await ensureLink(extension, link);
 console.log(`Linked local preview: ${link}`);

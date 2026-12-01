@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.8
+
+- Refined the dark palette and distinguished variables, parameters, and strings.
+- Adjusted HTML, CSS, SCSS, Astro, JSON, YAML, and SQL highlighting and added syntax preview examples.
+
 ## 0.9.7
 
 - Added Astro syntax highlighting using the existing HTML, JavaScript, and TypeScript colors, including frontmatter, expressions, components, and delimiters.

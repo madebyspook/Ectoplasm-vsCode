@@ -5,6 +5,8 @@
 !LICENSE
 !themes/
 !themes/*.json
+!syntaxes/
+!syntaxes/sql-punctuation.tmLanguage.json
 !runtime/
 !runtime/*.cjs
 !glow/

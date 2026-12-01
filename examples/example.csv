@@ -1,0 +1,4 @@
+id,name,category,enabled,weight,note
+1,Ectoplasm,theme,true,1.0,"Blue, violet, and cyan"
+2,Glow,effect,false,0.5,"Label: ""Optional"""
+3,Preview,tool,true,0.75,

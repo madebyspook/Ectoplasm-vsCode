@@ -12,11 +12,13 @@ function createGlowStyles() {
       throw new Error(`Glow color ${name} must be distinct from neutral text and other glow colors`);
     }
     const { outline: o, halo: h } = color;
+    const identifierShadow = `0 0 2px ${o}, 0 0 8px ${h}72, 0 0 2px ${h}72`;
     const shadows = {
       synGlow:      `0 0 2px ${o}, 0 0 6px ${h}FF, 0 0 12px ${h}CC, 0 0 20px ${h}88`,
       synKeyword:   `0 0 2px ${o}, 0 0 5px ${h}CC, 0 0 6px ${h}AA, 0 0 14px ${h}66`,
       synConstant:  `0 0 2px ${o}, 0 0 8px ${h}AA, 0 0 2px ${h}88`,
-      synVariable: `0 0 2px ${o}, 0 0 8px ${h}72, 0 0 2px ${h}72`,
+      synVariable:  identifierShadow,
+      synParameter: identifierShadow,
     };
     styles[foreground] = shadows[name];
   }

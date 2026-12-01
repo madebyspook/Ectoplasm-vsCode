@@ -1,0 +1,27 @@
+/* Card styling for the HTML preview. */
+:root {
+  --accent: #3c86ff;
+}
+
+.card[data-kind="theme"] {
+  display: grid;
+  gap: 0.75rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  color: #eef5ff;
+  background: linear-gradient(135deg, #121a2a, #080d16);
+  border: 1px solid var(--accent);
+}
+
+#featured a:hover {
+  text-decoration: underline;
+}
+
+.card summary::marker {
+  color: var(--accent);
+}
+
+@media (min-width: 40rem) {
+  .card {
+    max-width: 36rem;
+  }
+}

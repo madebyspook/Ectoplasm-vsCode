@@ -20,6 +20,8 @@ export const tokenColors = [
       'keyword.operator',
       'punctuation.terminator',
       'punctuation.separator',
+      'punctuation.support.type.property-name.begin.json',
+      'punctuation.support.type.property-name.end.json',
       'punctuation.definition.tag.begin.html',
       'punctuation.definition.tag.end.html',
       'punctuation.definition.tag.begin.js.jsx',
@@ -42,9 +44,34 @@ export const tokenColors = [
     settings: { foreground: p.textSecondary },
   },
   {
+    name: 'SQL punctuation',
+    scope: ['punctuation.separator.comma.sql', 'punctuation.terminator.statement.sql'],
+    settings: { foreground: p.textMuted },
+  },
+  {
     name: 'Parameters',
     scope: ['variable.parameter'],
-    settings: { foreground: t.synVariable },
+    settings: { foreground: t.synParameter },
+  },
+  {
+    name: 'CSS custom properties and CSS and Astro attributes',
+    scope: [
+      'variable.css',
+      'variable.argument.css',
+      'entity.other.attribute-name.css',
+      'entity.other.attribute-name.astro',
+    ],
+    settings: { foreground: t.synParameter },
+  },
+  {
+    name: 'HTML text',
+    scope: ['text.html.basic'],
+    settings: { foreground: p.textPrimary },
+  },
+  {
+    name: 'HTML attributes',
+    scope: ['entity.other.attribute-name.html'],
+    settings: { foreground: p.electricLight },
   },
   {
     name: 'SCSS Color Syntax',
@@ -52,18 +79,19 @@ export const tokenColors = [
     settings: { foreground: t.synKeyword },
   },
   {
+    name: 'SCSS variables',
+    scope: ['variable.scss', 'variable.other.scss'],
+    settings: { foreground: p.electricLight },
+  },
+  {
     name: 'Variables',
     scope: [
       'variable.other.readwrite',
       'variable.other.local',
-      'variable.scss',
       'variable.sass',
-      'variable.other.scss',
       'variable.other.sass',
-      'entity.other.attribute-name.html',
       'entity.other.attribute-name.js.jsx',
       'entity.other.attribute-name.tsx',
-      'entity.other.attribute-name.astro',
       'source.astro variable.other.object',
       'source.astro variable.other.constant',
       'source.astro variable.language',
@@ -108,7 +136,7 @@ export const tokenColors = [
       'support.function',
       'meta.function-call.generic.python',
     ],
-    settings: { foreground: p.neon },
+    settings: { foreground: t.synGlow },
   },
   {
     name: 'Strings',
@@ -129,6 +157,27 @@ export const tokenColors = [
     settings: { foreground: t.synString },
   },
   {
+    name: 'YAML list dashes and key separators',
+    scope: [
+      'punctuation.definition.block.sequence.item.yaml',
+      'punctuation.separator.map.value.yaml',
+    ],
+    settings: { foreground: p.textMuted },
+  },
+  {
+    name: 'YAML strings',
+    scope: ['source.yaml string', 'source.yaml punctuation.definition.string'],
+    settings: { foreground: p.electricLight },
+  },
+  {
+    name: 'YAML mapping keys',
+    scope: [
+      'entity.name.tag.yaml',
+      'entity.name.tag.yaml punctuation.definition.string',
+    ],
+    settings: { foreground: t.synGlow },
+  },
+  {
     name: 'Comments',
     scope: [
       'comment',
@@ -145,14 +194,14 @@ export const semanticTokenColors = {
   comment: p.textMuted,
   string: t.synString,
   variable: t.synVariable,
-  parameter: t.synVariable,
+  parameter: t.synParameter,
   property: p.textPrimary,
   enumMember: t.synConstant,
   type: t.synKeyword,
   class: t.synKeyword,
   interface: t.synKeyword,
   typeParameter: t.synKeyword,
-  function: p.neon,
-  method: p.neon,
+  function: t.synGlow,
+  method: t.synGlow,
   number: t.synConstant,
 };

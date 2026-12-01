@@ -1,29 +1,33 @@
 // Shared colors for the workbench, syntax highlighting, and optional glow.
 export const palette = {
   electric: '#3C86FF',
-  electricLight: '#94bdff',
+  electricLight: '#80B0FF',
   cosmic: '#4545D9',
+  lavender: '#AD9CFA',
   ice: '#00D9F5',
+  iceSoft: '#8ACAD7',
   plasma: '#F044C8',
-  neon: '#C5DAFF',
-  bgPrimary: '#15171c',
-  bgSecondary: '#171b24',
-  bgTertiary: '#1c222e',
-  bgInteract: '#202b40',
-  bgInteractInactive: '#202b4026',
-  border: '#243659',
-  buttonBorder: '#243659',
-  textPrimary: '#BBD0F2',
+  neon: '#D6E5FF',
+  bgPrimary: '#0F0F14',
+  bgSecondary: '#131620',
+  bgTertiary: '#1C2230',
+  bgInteract: '#1B2336',
+  bgInteractInactive: '#1B233626',
+  border: '#25355B',
+  buttonBorder: '#25355B',
+  textPrimary: '#CCDCF5',
   textSecondary: '#6A7C99',
   textMuted: '#4F6180',
 };
 
 export const tokens = {
   // Syntax
-  synVariable:  palette.electricLight,
+  synVariable:  palette.lavender,
+  synParameter: palette.electricLight,
   synKeyword:   palette.cosmic,
   synConstant:  palette.plasma,
-  synString:    palette.ice,
+  synString:    palette.iceSoft,
+  synGlow:      palette.neon,
 
   // Source control decorations
   scmModified:  palette.electric,
@@ -41,7 +45,7 @@ function darken(hex, strength) {
 export function createGlowColors() {
   return {
     synGlow: {
-      foreground: palette.neon,
+      foreground: tokens.synGlow,
       outline: darken(palette.electric, 0.09),
       halo: palette.electric,
     },
@@ -59,6 +63,11 @@ export function createGlowColors() {
       foreground: tokens.synVariable,
       outline: '#000000',
       halo: tokens.synVariable.toUpperCase(),
+    },
+    synParameter: {
+      foreground: tokens.synParameter,
+      outline: '#000000',
+      halo: tokens.synParameter.toUpperCase(),
     },
   };
 }
