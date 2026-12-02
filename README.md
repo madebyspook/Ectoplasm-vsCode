@@ -17,10 +17,12 @@ Requires VS Code 1.85 or later.
 
 Ectoplasm supports glowing syntax highlighting and cursor effects on macOS desktop VS Code.
 
-- **Enable:** Run `Ectoplasm: Enable Glow` from the Command Palette, then reload VS Code.
-- **Disable:** Run `Ectoplasm: Disable Glow`, then reload VS Code.
+- **Enable:** Run `Ectoplasm: Enable Glow` from the Command Palette, then fully quit (`Cmd + Q`) and reopen VS Code.
+- **Disable:** Run `Ectoplasm: Disable Glow`, then fully quit and reopen VS Code.
 
-Glow modifies VS Code's workbench files with explicit confirmation and may trigger an **[Unsupported]** warning. VS Code updates may remove the modification, requiring glow to be enabled again.
+Glow modifies VS Code's workbench files with explicit confirmation and may trigger an **[Unsupported]** warning.
+
+After updating VS Code or Ectoplasm, glow may need to be disabled and re-enabled. Always fully restart VS Code after changing glow settings, as reloading the window may not be sufficient.
 
 Disable glow before uninstalling Ectoplasm. The standard theme works independently of glow.
 
