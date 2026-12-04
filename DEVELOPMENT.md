@@ -4,12 +4,12 @@ Requires Node.js 22+, npm, and VS Code 1.85+.
 
 ## Commands
 
-| Command | Purpose |
-| --- | --- |
-| `npm ci` | Install development dependencies from the repository root |
-| `npm run dev:link` | Register Ectoplasm Dev |
-| `npm run watch` | Rebuild the theme when source files change |
-| `npm run install:local` | Package and install the production extension |
+```sh
+npm ci                   # Install development dependencies from the repository root
+npm run dev:link         # Register Ectoplasm Dev
+npm run watch            # Automatically rebuild on source changes
+npm run install:local    # Package and install the production extension
+```
 
 ## Live Theme Development
 
