@@ -1,0 +1,24 @@
+# Development
+
+Requires Node.js 22+, npm, and VS Code 1.85+.
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install development dependencies from the repository root |
+| `npm run dev:link` | Register Ectoplasm Dev |
+| `npm run watch` | Rebuild the theme when source files change |
+| `npm run install:local` | Package and install the production extension |
+
+## Live Theme Development
+
+1. Run `npm run dev:link`, reload the VS Code window, and select **Ectoplasm Dev**.
+2. Run `npm run watch` and keep it running while you edit.
+3. Save changes and inspect the theme. Use files in `examples/` to check syntax highlighting.
+
+## Production Testing
+
+1. Run `npm run install:local` with the VS Code `code` command on your PATH.
+2. Reload the window, select **Ectoplasm**, and inspect the affected UI or syntax.
+3. To test glow, follow the [README glow steps](README.md#optional-glow). Verify that selected syntax and the cursor glow when enabled and that both effects clear after disabling and restarting.
