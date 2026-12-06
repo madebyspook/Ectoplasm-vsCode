@@ -1,4 +1,4 @@
-import { palette as p, tokens as t } from './palette.js';
+import { text, tokens as t } from './palette.js';
 
 export const tokenColors = [
   {
@@ -12,7 +12,7 @@ export const tokenColors = [
       'source.astro variable.other.constant.property',
       'source.astro variable.other.constant.object.property',
     ],
-    settings: { foreground: p.textPrimary },
+    settings: { foreground: text.primary },
   },
   {
     name: 'Operators and separators',
@@ -41,12 +41,12 @@ export const tokenColors = [
       // Astro scopes frontmatter delimiters as comments.
       'source.astro comment',
     ],
-    settings: { foreground: p.textSecondary },
+    settings: { foreground: text.secondary },
   },
   {
     name: 'SQL punctuation',
     scope: ['punctuation.separator.comma.sql', 'punctuation.terminator.statement.sql'],
-    settings: { foreground: p.textMuted },
+    settings: { foreground: text.muted },
   },
   {
     name: 'Parameters',
@@ -66,12 +66,12 @@ export const tokenColors = [
   {
     name: 'HTML text',
     scope: ['text.html.basic'],
-    settings: { foreground: p.textPrimary },
+    settings: { foreground: text.primary },
   },
   {
     name: 'HTML attributes',
     scope: ['entity.other.attribute-name.html'],
-    settings: { foreground: p.electricLight },
+    settings: { foreground: t.synParameter },
   },
   {
     name: 'SCSS Color Syntax',
@@ -81,7 +81,7 @@ export const tokenColors = [
   {
     name: 'SCSS variables',
     scope: ['variable.scss', 'variable.other.scss'],
-    settings: { foreground: p.electricLight },
+    settings: { foreground: t.synParameter },
   },
   {
     name: 'Variables',
@@ -149,7 +149,7 @@ export const tokenColors = [
       'string punctuation',
       'storage.type.string',
     ],
-    settings: { foreground: p.textPrimary },
+    settings: { foreground: text.primary },
   },
   {
     name: 'String quotes',
@@ -162,12 +162,12 @@ export const tokenColors = [
       'punctuation.definition.block.sequence.item.yaml',
       'punctuation.separator.map.value.yaml',
     ],
-    settings: { foreground: p.textMuted },
+    settings: { foreground: text.muted },
   },
   {
     name: 'YAML strings',
     scope: ['source.yaml string', 'source.yaml punctuation.definition.string'],
-    settings: { foreground: p.electricLight },
+    settings: { foreground: t.synParameter },
   },
   {
     name: 'YAML mapping keys',
@@ -185,17 +185,17 @@ export const tokenColors = [
       'comment.block.astro',
       'source.astro source comment',
     ],
-    settings: { foreground: p.textMuted },
+    settings: { foreground: text.muted },
   },
 ];
 
 export const semanticTokenColors = {
-  '*': p.textPrimary,
-  comment: p.textMuted,
+  '*': text.primary,
+  comment: text.muted,
   string: t.synString,
   variable: t.synVariable,
   parameter: t.synParameter,
-  property: p.textPrimary,
+  property: text.primary,
   enumMember: t.synConstant,
   type: t.synKeyword,
   class: t.synKeyword,

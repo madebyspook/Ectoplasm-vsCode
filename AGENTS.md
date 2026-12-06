@@ -4,7 +4,7 @@ A dark VS Code theme within the Made by Spook ecosystem, with optional neon glow
 
 ## Architecture
 
-- `src/palette.js` — Shared design tokens and color utilities.
+- `src/palette.js` — Brand colors, local syntax colors, and glow color utilities.
 - `src/workbench.js` — Workbench and editor UI colors.
 - `src/syntax.js` — TextMate and semantic syntax highlighting.
 - `syntaxes/sql-punctuation.tmLanguage.json` — SQL punctuation grammar injection.
@@ -22,6 +22,7 @@ A dark VS Code theme within the Made by Spook ecosystem, with optional neon glow
 ## Development
 
 - Preserve the separate, glow-free Ectoplasm Dev theme and its VS Code `_watch` workflow.
+- Build and watch startup fetch Brand’s standalone JavaScript export from `main` into `.generated/`.
 - Keep generated files out of Git. Include the theme, SQL grammar, and glow assets in the VSIX, and exclude development files.
 - Version references: `package.json`, `package-lock.json`.
 - See [DEVELOPMENT.md](DEVELOPMENT.md) for manual setup and testing.

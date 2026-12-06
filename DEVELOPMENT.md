@@ -1,6 +1,6 @@
 # Development
 
-Requires Node.js 22+, npm, and VS Code 1.85+.
+Requires Node.js 22+, npm, and VS Code 1.85+. Builds and watch startup fetch the JavaScript tokens from Brand’s `main` branch on GitHub.
 
 ## Commands
 

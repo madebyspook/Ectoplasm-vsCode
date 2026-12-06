@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.9
+
+- Use Made by Spook Brand colors for shared surfaces, text, borders, and accents.
+- Brighten matching text and symbol highlights in the editor.
+
 ## 0.9.8
 
 - Refined the dark palette and distinguished variables, parameters, and strings.
