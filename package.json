@@ -2,7 +2,7 @@
   "name": "ectoplasm",
   "displayName": "Ectoplasm",
   "description": "A dark color theme foundation for the Ectoplasm visual identity.",
-  "version": "0.9.8",
+  "version": "0.9.9",
   "type": "module",
   "publisher": "madebyspook",
   "private": true,
@@ -41,7 +41,9 @@
     ]
   },
   "scripts": {
+    "prebuild": "node scripts/fetch-brand.mjs",
     "build": "node scripts/build.mjs",
+    "prewatch": "node scripts/fetch-brand.mjs",
     "watch": "node --watch scripts/build.mjs",
     "dev:link": "npm run build && node scripts/link-dev-theme.mjs",
     "check": "npm run build && node --check glow/ectoplasm-glow.js && node --check runtime/extension.cjs && node --check runtime/workbench.cjs && node --check scripts/link-dev-theme.mjs",
