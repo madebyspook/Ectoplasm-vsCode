@@ -1,14 +1,12 @@
-import { background, border, color, interaction, text } from '../.generated/brand.mjs';
-
-export { background, border, color, interaction, text };
+import { color } from '../.generated/brand.mjs';
 
 /** Colors that distinguish roles in syntax highlighting. */
 export const tokens = {
-  synVariable:  '#AD9CFA',
-  synParameter: '#80B0FF',
+  synVariable:  color['cosmic-light'],
+  synParameter: color['electric-light'],
   synKeyword:   color.cosmic,
   synConstant:  color.plasma,
-  synString:    '#8ACAD7',
+  synString:    color['ice-light'],
   synGlow:      color.neon,
 };
 
@@ -18,9 +16,6 @@ function scaleRgb(hex, factor) {
     .map((channel) => Math.min(255, Math.round(parseInt(channel, 16) * factor)).toString(16).padStart(2, '0'))
     .join('').toUpperCase();
 }
-
-/** A brighter interaction color for matching text and symbol occurrences. */
-export const occurrenceHighlight = `${scaleRgb(interaction.default, 1.5)}F2`;
 
 /** Pair syntax foregrounds with their glow outline and halo colors. */
 export function createGlowColors() {

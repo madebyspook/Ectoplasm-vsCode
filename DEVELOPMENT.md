@@ -6,8 +6,9 @@ Requires Node.js 22+, npm, and VS Code 1.85+. Builds and watch startup fetch the
 
 ```sh
 npm ci                   # Install development dependencies from the repository root
+npm run build            # Fetch the latest Brand tokens and rebuild the theme
+npm run watch            # Fetch the latest Brand tokens and watch for local changes
 npm run dev:link         # Register Ectoplasm Dev
-npm run watch            # Automatically rebuild on source changes
 npm run install:local    # Package and install the production extension
 ```
 

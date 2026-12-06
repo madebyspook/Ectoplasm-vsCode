@@ -1,10 +1,11 @@
-import { color, createGlowColors, text } from './palette.js';
+import { dark, glow } from '../.generated/brand.mjs';
+import { createGlowColors } from './palette.js';
 
 // Dense neon halos, restrained constant/electric shadows, and unlit strings.
 // Foregrounds remain Ectoplasm's.
 function createGlowStyles() {
   const colors = createGlowColors();
-  const neutral = Object.values(text).map((foreground) => foreground.toLowerCase());
+  const neutral = Object.values(dark.text).map((foreground) => foreground.toLowerCase());
   const styles = {};
   for (const [name, color] of Object.entries(colors)) {
     const foreground = color.foreground.toLowerCase();
@@ -45,8 +46,7 @@ function installGlow(config) {
     if (document.querySelector(config.scope)) {
       // Attach to Monaco's cursor so native movement, visibility, and blinking
       // apply to the halo too. Foreground remains editorCursor.foreground.
-      const a = config.electric;
-      rules.push(`${config.scope} .monaco-editor .cursors-layer > .cursor { box-shadow: 0 0 3px 1px ${a}, 0 0 8px 2px ${a}CC, 0 0 16px 4px ${a}88, 0 0 28px 6px ${a}44; }`);
+      rules.push(`${config.scope} .monaco-editor .cursors-layer > .cursor { box-shadow: ${config.cursorShadow}; }`);
       for (const rule of tokensElement?.sheet?.cssRules || []) {
         const raw = rule.style?.getPropertyValue('color').trim().toLowerCase();
         if (!raw) continue;
@@ -121,6 +121,6 @@ function installGlow(config) {
 export function createGlowScript(manifest) {
   const themePath = manifest.contributes.themes[0].path.replace(/^\.\//, '');
   const themeClass = `${manifest.publisher}.${manifest.name}-${themePath}`.replace(/[^_a-zA-Z0-9-]/g, '-');
-  const config = { scope: `.monaco-workbench.${themeClass}`, electric: color.electric, styles: createGlowStyles() };
+  const config = { scope: `.monaco-workbench.${themeClass}`, cursorShadow: glow.strong, styles: createGlowStyles() };
   return `// Ectoplasm syntax glow: managed workbench script\n(${installGlow.toString()})(${JSON.stringify(config, null, 2)});\n`;
 }

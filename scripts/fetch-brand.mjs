@@ -1,7 +1,7 @@
 import { mkdir, rename, rm, writeFile } from 'node:fs/promises';
 
 /** The standalone JavaScript tokens published on Brand's main branch. */
-const source = 'https://raw.githubusercontent.com/madebyspook/brand/main/src/index.mjs';
+const source = 'https://raw.githubusercontent.com/madebyspook/brand/refs/heads/main/src/index.mjs';
 const destination = new URL('../.generated/brand.mjs', import.meta.url);
 const temporary = new URL(`brand-${process.pid}.tmp`, destination);
 

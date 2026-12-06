@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.10
+
+- Use Brand's dark tokens for workbench colors and selection highlights.
+- Use Brand colors for variables, parameters, and strings, and its strong glow for the cursor.
+
 ## 0.9.9
 
 - Use Made by Spook Brand colors for shared surfaces, text, borders, and accents.
