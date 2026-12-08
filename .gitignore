@@ -1,6 +1,7 @@
 node_modules/
 .dev-extension/
 .generated/
+examples/
 *.vsix
 .DS_Store
 *.log
