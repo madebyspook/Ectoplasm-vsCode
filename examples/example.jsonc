@@ -1,8 +1,0 @@
-{
-  // Shared configuration with local overrides.
-  "extends": "./example.json",
-  "preview": {
-    "showGlow": false,
-    "tabSize": 2,
-  },
-}
