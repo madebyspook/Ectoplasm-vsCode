@@ -121,6 +121,6 @@ function installGlow(config) {
 export function createGlowScript(manifest) {
   const themePath = manifest.contributes.themes[0].path.replace(/^\.\//, '');
   const themeClass = `${manifest.publisher}.${manifest.name}-${themePath}`.replace(/[^_a-zA-Z0-9-]/g, '-');
-  const config = { scope: `.monaco-workbench.${themeClass}`, cursorShadow: brand.glow.strong, styles: createGlowStyles() };
+  const config = { scope: `.monaco-workbench.${themeClass}`, cursorShadow: brand.glow.box.strong, styles: createGlowStyles() };
   return `// Ectoplasm syntax glow: managed workbench script\n(${installGlow.toString()})(${JSON.stringify(config, null, 2)});\n`;
 }
