@@ -1,11 +1,11 @@
-import { dark, glow } from '../.generated/brand.mjs';
+import * as brand from '../.generated/brand.mjs';
 import { createGlowColors } from './palette.js';
 
 // Dense neon halos, restrained constant/electric shadows, and unlit strings.
 // Foregrounds remain Ectoplasm's.
 function createGlowStyles() {
   const colors = createGlowColors();
-  const neutral = Object.values(dark.text).map((foreground) => foreground.toLowerCase());
+  const neutral = Object.values(brand.dark.text).map((foreground) => foreground.toLowerCase());
   const styles = {};
   for (const [name, color] of Object.entries(colors)) {
     const foreground = color.foreground.toLowerCase();
@@ -121,6 +121,6 @@ function installGlow(config) {
 export function createGlowScript(manifest) {
   const themePath = manifest.contributes.themes[0].path.replace(/^\.\//, '');
   const themeClass = `${manifest.publisher}.${manifest.name}-${themePath}`.replace(/[^_a-zA-Z0-9-]/g, '-');
-  const config = { scope: `.monaco-workbench.${themeClass}`, cursorShadow: glow.strong, styles: createGlowStyles() };
+  const config = { scope: `.monaco-workbench.${themeClass}`, cursorShadow: brand.glow.strong, styles: createGlowStyles() };
   return `// Ectoplasm syntax glow: managed workbench script\n(${installGlow.toString()})(${JSON.stringify(config, null, 2)});\n`;
 }

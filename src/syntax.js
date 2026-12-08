@@ -1,4 +1,4 @@
-import { dark } from '../.generated/brand.mjs';
+import * as brand from '../.generated/brand.mjs';
 import { tokens as t } from './palette.js';
 
 export const tokenColors = [
@@ -13,7 +13,7 @@ export const tokenColors = [
       'source.astro variable.other.constant.property',
       'source.astro variable.other.constant.object.property',
     ],
-    settings: { foreground: dark.text.primary },
+    settings: { foreground: brand.dark.text.primary },
   },
   {
     name: 'Operators and separators',
@@ -42,12 +42,12 @@ export const tokenColors = [
       // Astro scopes frontmatter delimiters as comments.
       'source.astro comment',
     ],
-    settings: { foreground: dark.text.secondary },
+    settings: { foreground: brand.dark.text.secondary },
   },
   {
     name: 'SQL punctuation',
     scope: ['punctuation.separator.comma.sql', 'punctuation.terminator.statement.sql'],
-    settings: { foreground: dark.text.muted },
+    settings: { foreground: brand.dark.text.muted },
   },
   {
     name: 'Parameters',
@@ -67,7 +67,7 @@ export const tokenColors = [
   {
     name: 'HTML text',
     scope: ['text.html.basic'],
-    settings: { foreground: dark.text.primary },
+    settings: { foreground: brand.dark.text.primary },
   },
   {
     name: 'HTML attributes',
@@ -150,7 +150,7 @@ export const tokenColors = [
       'string punctuation',
       'storage.type.string',
     ],
-    settings: { foreground: dark.text.primary },
+    settings: { foreground: brand.dark.text.primary },
   },
   {
     name: 'String quotes',
@@ -163,7 +163,7 @@ export const tokenColors = [
       'punctuation.definition.block.sequence.item.yaml',
       'punctuation.separator.map.value.yaml',
     ],
-    settings: { foreground: dark.text.muted },
+    settings: { foreground: brand.dark.text.muted },
   },
   {
     name: 'YAML strings',
@@ -186,17 +186,17 @@ export const tokenColors = [
       'comment.block.astro',
       'source.astro source comment',
     ],
-    settings: { foreground: dark.text.muted },
+    settings: { foreground: brand.dark.text.muted },
   },
 ];
 
 export const semanticTokenColors = {
-  '*': dark.text.primary,
-  comment: dark.text.muted,
+  '*': brand.dark.text.primary,
+  comment: brand.dark.text.muted,
   string: t.synString,
   variable: t.synVariable,
   parameter: t.synParameter,
-  property: dark.text.primary,
+  property: brand.dark.text.primary,
   enumMember: t.synConstant,
   type: t.synKeyword,
   class: t.synKeyword,

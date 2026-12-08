@@ -1,13 +1,13 @@
-import { color } from '../.generated/brand.mjs';
+import * as brand from '../.generated/brand.mjs';
 
 /** Colors that distinguish roles in syntax highlighting. */
 export const tokens = {
-  synVariable:  color['cosmic-light'],
-  synParameter: color['electric-light'],
-  synKeyword:   color.cosmic,
-  synConstant:  color.plasma,
-  synString:    color['ice-light'],
-  synGlow:      color.neon,
+  synVariable:  brand.color['cosmic-light'],
+  synParameter: brand.color['electric-light'],
+  synKeyword:   brand.color.cosmic,
+  synConstant:  brand.color.plasma,
+  synString:    brand.color['ice-light'],
+  synGlow:      brand.color.neon,
 };
 
 /** Adjust a color's brightness by scaling each RGB channel. */
@@ -22,8 +22,8 @@ export function createGlowColors() {
   return {
     synGlow: {
       foreground: tokens.synGlow,
-      outline: scaleRgb(color.electric, 0.09),
-      halo: color.electric,
+      outline: scaleRgb(brand.color.electric, 0.09),
+      halo: brand.color.electric,
     },
     synKeyword: {
       foreground: tokens.synKeyword,
