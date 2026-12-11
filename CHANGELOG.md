@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.15
+
+- Match parameter highlighting to variables, and use light blue for constant bindings, TypeScript type alias declarations, and interfaces.
+
 ## 0.9.10
 
 - Use Brand's dark tokens for workbench colors and selection highlights.

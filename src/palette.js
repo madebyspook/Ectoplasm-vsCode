@@ -3,7 +3,7 @@ import * as brand from '../.generated/brand.mjs';
 /** Colors that distinguish roles in syntax highlighting. */
 export const tokens = {
   synVariable:  brand.color['cosmic-light'],
-  synParameter: brand.color['electric-light'],
+  synLightBlue: brand.color['electric-light'],
   synKeyword:   brand.color.cosmic,
   synConstant:  brand.color.plasma,
   synString:    brand.color['ice-light'],
@@ -40,10 +40,10 @@ export function createGlowColors() {
       outline: '#000000',
       halo: tokens.synVariable.toUpperCase(),
     },
-    synParameter: {
-      foreground: tokens.synParameter,
+    synLightBlue: {
+      foreground: tokens.synLightBlue,
       outline: '#000000',
-      halo: tokens.synParameter.toUpperCase(),
+      halo: tokens.synLightBlue.toUpperCase(),
     },
   };
 }
