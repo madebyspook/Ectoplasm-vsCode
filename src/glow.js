@@ -19,7 +19,7 @@ function createGlowStyles() {
       synKeyword:   `0 0 2px ${o}, 0 0 5px ${h}CC, 0 0 6px ${h}AA, 0 0 14px ${h}66`,
       synConstant:  `0 0 2px ${o}, 0 0 8px ${h}AA, 0 0 2px ${h}88`,
       synVariable:  identifierShadow,
-      synParameter: identifierShadow,
+      synLightBlue: identifierShadow,
     };
     styles[foreground] = shadows[name];
   }

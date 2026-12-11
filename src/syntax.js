@@ -52,7 +52,7 @@ export const tokenColors = [
   {
     name: 'Parameters',
     scope: ['variable.parameter'],
-    settings: { foreground: t.synParameter },
+    settings: { foreground: t.synVariable },
   },
   {
     name: 'CSS custom properties and CSS and Astro attributes',
@@ -62,7 +62,7 @@ export const tokenColors = [
       'entity.other.attribute-name.css',
       'entity.other.attribute-name.astro',
     ],
-    settings: { foreground: t.synParameter },
+    settings: { foreground: t.synLightBlue },
   },
   {
     name: 'HTML text',
@@ -72,7 +72,7 @@ export const tokenColors = [
   {
     name: 'HTML attributes',
     scope: ['entity.other.attribute-name.html'],
-    settings: { foreground: t.synParameter },
+    settings: { foreground: t.synLightBlue },
   },
   {
     name: 'SCSS Color Syntax',
@@ -82,7 +82,7 @@ export const tokenColors = [
   {
     name: 'SCSS variables',
     scope: ['variable.scss', 'variable.other.scss'],
-    settings: { foreground: t.synParameter },
+    settings: { foreground: t.synLightBlue },
   },
   {
     name: 'Variables',
@@ -98,6 +98,11 @@ export const tokenColors = [
       'source.astro variable.language',
     ],
     settings: { foreground: t.synVariable },
+  },
+  {
+    name: 'Constant bindings',
+    scope: ['meta.definition.variable variable.other.constant'],
+    settings: { foreground: t.synLightBlue },
   },
   {
     name: 'SCSS color function keywords',
@@ -130,9 +135,14 @@ export const tokenColors = [
     settings: { foreground: t.synKeyword },
   },
   {
-    name: 'TypeScript interfaces',
-    scope: ['entity.name.type.interface.ts', 'entity.name.type.interface.tsx'],
-    settings: { foreground: t.synParameter },
+    name: 'TypeScript aliases and interfaces',
+    scope: [
+      'entity.name.type.alias.ts',
+      'entity.name.type.alias.tsx',
+      'entity.name.type.interface.ts',
+      'entity.name.type.interface.tsx',
+    ],
+    settings: { foreground: t.synLightBlue },
   },
   {
     name: 'Functions and calls',
@@ -173,7 +183,7 @@ export const tokenColors = [
   {
     name: 'YAML strings',
     scope: ['source.yaml string', 'source.yaml punctuation.definition.string'],
-    settings: { foreground: t.synParameter },
+    settings: { foreground: t.synLightBlue },
   },
   {
     name: 'YAML mapping keys',
@@ -200,14 +210,17 @@ export const semanticTokenColors = {
   comment: brand.dark.text.muted,
   string: t.synString,
   variable: t.synVariable,
-  parameter: t.synParameter,
+  'variable.readonly': t.synLightBlue,
+  parameter: t.synVariable,
   property: brand.dark.text.primary,
   enumMember: t.synConstant,
   type: t.synKeyword,
+  'type.declaration:typescript': t.synLightBlue,
+  'type.declaration:typescriptreact': t.synLightBlue,
   class: t.synKeyword,
   interface: t.synKeyword,
-  'interface:typescript': t.synParameter,
-  'interface:typescriptreact': t.synParameter,
+  'interface:typescript': t.synLightBlue,
+  'interface:typescriptreact': t.synLightBlue,
   typeParameter: t.synKeyword,
   function: t.synGlow,
   method: t.synGlow,
