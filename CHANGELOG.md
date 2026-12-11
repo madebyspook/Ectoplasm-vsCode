@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.0
+
+- Highlight matching brackets and add optional glow to them and the active indent guide.
+
 ## 0.9.15
 
 - Match parameter highlighting to variables, and use light blue for constant bindings, TypeScript type alias declarations, and interfaces.

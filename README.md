@@ -11,7 +11,7 @@ Requires VS Code 1.85 or later.
 
 ## Optional Glow
 
-Ectoplasm supports glowing syntax highlighting and cursor effects on macOS desktop VS Code. Glow requires a writable VS Code installation.
+Ectoplasm supports glowing syntax highlighting, matching brackets, the active indent guide, and the cursor on macOS desktop VS Code. Glow requires a writable VS Code installation.
 
 - To enable glow, run `Ectoplasm: Enable Glow` from the Command Palette and confirm.
 - To disable glow, run `Ectoplasm: Disable Glow`.

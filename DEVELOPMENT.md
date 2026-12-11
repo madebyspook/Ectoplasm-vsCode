@@ -22,4 +22,4 @@ npm run install:local    # Package and install the production extension
 
 1. Run `npm run install:local` with the VS Code `code` command on your PATH.
 2. Reload the window, select **Ectoplasm**, and inspect the affected UI or syntax.
-3. To test glow, follow the [README glow steps](README.md#optional-glow). Verify that selected syntax and the cursor glow when enabled and that both effects clear after disabling and restarting.
+3. To test glow, follow the [README glow steps](README.md#optional-glow). Verify that selected syntax, matching brackets, the active indent guide, and the cursor glow when enabled and that the effects clear after disabling and restarting.

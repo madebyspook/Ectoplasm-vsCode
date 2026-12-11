@@ -27,6 +27,9 @@ export const colors = {
   'editorGutter.background': brand.dark.background.primary,
   'editorLineNumber.foreground': brand.dark.text.muted,
   'editorCursor.foreground': brand.color.neon,
+  'editorBracketMatch.foreground': brand.color.neon,
+  'editorBracketMatch.background': '#00000000',
+  'editorBracketMatch.border': '#00000000',
   // Bracket pair colorization
   'editorBracketHighlight.foreground1': brand.dark.text.secondary,
   'editorBracketHighlight.foreground2': brand.dark.text.secondary,
@@ -50,7 +53,7 @@ export const colors = {
   'editor.lineHighlightBackground': brand.dark.interaction.default,
   'editorWhitespace.foreground': brand.dark.border.default,
   'editorIndentGuide.background1': brand.dark.border.default,
-  'editorIndentGuide.activeBackground1': brand.color.electric,
+  'editorIndentGuide.activeBackground1': brand.color.neon,
   'editorRuler.foreground': brand.dark.border.default,
 
   // Sidebar and activity bar.
