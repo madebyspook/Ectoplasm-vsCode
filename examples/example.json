@@ -1,0 +1,11 @@
+{
+  "name": "Ectoplasm",
+  "enabled": true,
+  "opacity": 0.85,
+  "tags": ["theme", "dark"],
+  "colors": {
+    "accent": "#3c86ff",
+    "background": "#080d16"
+  },
+  "overrides": null
+}

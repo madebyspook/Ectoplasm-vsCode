@@ -16,7 +16,7 @@ npm run install:local    # Package and install the production extension
 
 1. Run `npm run dev:link`, reload the VS Code window, and select **Ectoplasm Dev**.
 2. Run `npm run watch` and keep it running while you edit.
-3. Save changes and inspect the theme. Use local sample files to check syntax highlighting.
+3. Save changes and inspect the theme. Use files in `examples/` to check syntax highlighting.
 
 ## Production Testing
 

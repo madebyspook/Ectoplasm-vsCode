@@ -130,6 +130,11 @@ export const tokenColors = [
     settings: { foreground: t.synKeyword },
   },
   {
+    name: 'TypeScript interfaces',
+    scope: ['entity.name.type.interface.ts', 'entity.name.type.interface.tsx'],
+    settings: { foreground: t.synParameter },
+  },
+  {
     name: 'Functions and calls',
     scope: [
       'entity.name.function',
@@ -201,6 +206,8 @@ export const semanticTokenColors = {
   type: t.synKeyword,
   class: t.synKeyword,
   interface: t.synKeyword,
+  'interface:typescript': t.synParameter,
+  'interface:typescriptreact': t.synParameter,
   typeParameter: t.synKeyword,
   function: t.synGlow,
   method: t.synGlow,
