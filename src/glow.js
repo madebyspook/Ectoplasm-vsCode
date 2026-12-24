@@ -36,6 +36,44 @@ function installGlow(config) {
   document.head.appendChild(style);
   let tokensElement;
   let frame;
+  let wordFrame;
+  let matchedBoxes = new Set();
+  const wordSelector = '.cdr:is(.wordHighlight, .wordHighlightStrong, .wordHighlightText)';
+
+  /** Map Monaco's separate occurrence rectangles to the text directly above them. */
+  function refreshWords() {
+    wordFrame = undefined;
+    const boxes = document.querySelectorAll(`${config.scope} .monaco-editor .view-overlays ${wordSelector}`);
+    if (!boxes.length && !matchedBoxes.size) return;
+    const words = new Highlight();
+    const matched = new Set();
+    for (const box of boxes) {
+      const { left, right, top, height } = box.getBoundingClientRect();
+      const y = top + height / 2;
+      const range = document.caretRangeFromPoint(left + 1, y);
+      const end = document.caretRangeFromPoint(right - 1, y);
+      const line = range?.startContainer.parentElement?.closest('.view-line');
+      if (!line || !end || !line.contains(end.startContainer) ||
+          line.closest('.lines-content') !== box.closest('.lines-content')) continue;
+      range.setEnd(end.startContainer, end.startOffset);
+      // Keep native highlighting for obscured, clipped or ambiguous matches.
+      const bounds = range.getBoundingClientRect();
+      if (range.collapsed || Math.abs(bounds.left - left) > 1 || Math.abs(bounds.right - right) > 1) continue;
+      words.add(range);
+      matched.add(box);
+    }
+    CSS.highlights.set('ectoplasm-word', words);
+    for (const box of matchedBoxes) {
+      if (!matched.has(box)) box.removeAttribute('data-ectoplasm-word');
+    }
+    for (const box of matched) box.toggleAttribute('data-ectoplasm-word', true);
+    matchedBoxes = matched;
+  }
+
+  /** Batch occurrence updates independently of syntax stylesheet discovery. */
+  function scheduleWords() {
+    if (CSS.highlights && document.caretRangeFromPoint && wordFrame === undefined) wordFrame = requestAnimationFrame(refreshWords);
+  }
 
   function refresh() {
     frame = undefined;
@@ -71,9 +109,15 @@ function installGlow(config) {
           rules.push(`${config.scope} .monaco-editor .view-lines .view-line span${selector.trim()} { text-shadow: ${shadow}; backface-visibility: hidden; }`);
         }
       }
-      // Override syntax glow on the matched glyph while leaving the match rectangle clear.
-      rules.push(`${config.scope} .monaco-editor .view-lines .view-line span.bracket-match-inline { text-shadow: ${config.bracketShadow}; }`);
+      // Use the same neon halo for matching brackets and symbol occurrences.
+      rules.push(`${config.scope} .monaco-editor .view-line span::highlight(ectoplasm-word) {
+        color: ${config.neon};
+        text-shadow: ${config.matchShadow};
+      }`);
+      rules.push(`${config.scope} .monaco-editor .view-overlays [data-ectoplasm-word] { background: transparent; }`);
+      rules.push(`${config.scope} .monaco-editor .view-lines .view-line span.bracket-match-inline { text-shadow: ${config.matchShadow}; }`);
     }
+    scheduleWords();
     const css = rules.join('\n');
     if (style.textContent !== css) style.textContent = css;
   }
@@ -91,6 +135,7 @@ function installGlow(config) {
     schedule();
   }
   const discoveryObserver = new MutationObserver((changes) => {
+    if (changes.some(({ target }) => target.closest?.('.view-overlays, .view-lines'))) scheduleWords();
     // Avoid parsing token rules on every edit, scroll, or cursor movement.
     // Rebind when a theme refresh replaces either source node, and restore our
     // style if it (or its containing head) was removed.
@@ -123,6 +168,9 @@ function installGlow(config) {
     discoveryObserver.disconnect();
     themeObserver.disconnect();
     if (frame !== undefined) cancelAnimationFrame(frame);
+    if (wordFrame !== undefined) cancelAnimationFrame(wordFrame);
+    CSS.highlights?.delete('ectoplasm-word');
+    for (const box of matchedBoxes) box.removeAttribute('data-ectoplasm-word');
     style.remove();
     delete window[key];
   };
@@ -135,7 +183,8 @@ export function createGlowScript(manifest) {
     scope: `.monaco-workbench.${themeClass}`,
     cursorShadow: brand.glow.box.strong,
     indentGuideShadow: brand.glow.box.default,
-    bracketShadow: [
+    neon: brand.color.neon,
+    matchShadow: [
       `0 0 2px ${brand.color['electric-light']}`,
       `0 0 5px ${brand.color.electric}`,
       `0 0 8px ${brand.color.electric}`,
