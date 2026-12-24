@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.0
+
+- Give occurrences of the symbol under the cursor the same neon glow as matching brackets when Glow is enabled.
+
 ## 0.10.0
 
 - Highlight matching brackets and add optional glow to them and the active indent guide.
