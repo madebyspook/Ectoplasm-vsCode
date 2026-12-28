@@ -56,11 +56,11 @@ export const colors = {
   'editorIndentGuide.activeBackground1': brand.color.neon,
   'editorRuler.foreground': brand.dark.border.default,
 
-  // Keep VS Code's dark diff colors at 5% opacity on both overlapping layers.
-  'diffEditor.insertedLineBackground': '#9bb9550d',
-  'diffEditor.removedLineBackground':  '#ff00000d',
-  'diffEditor.insertedTextBackground': '#9ccc2c0d',
-  'diffEditor.removedTextBackground':  '#ff00000d',
+  // Keep VS Code's dark diff colors at 7.5% opacity on both overlapping layers.
+  'diffEditor.insertedLineBackground': '#9bb95513',
+  'diffEditor.removedLineBackground':  '#ff000013',
+  'diffEditor.insertedTextBackground': '#9ccc2c13',
+  'diffEditor.removedTextBackground':  '#ff000013',
 
   // Sidebar and activity bar.
   'sideBar.background': brand.dark.background.secondary,
